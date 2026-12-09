@@ -1,4 +1,3 @@
-
 package ie.atu.cicd1.catalog.cicd1catalogservice.service;
 
 import ie.atu.cicd1.catalog.cicd1catalogservice.dto.CreateProductRequest;
@@ -42,10 +41,15 @@ public class ProductService {
         return repository.findProductsWithMinimumPrice(price);
     }
 
+    public List<Product> getByCategoryName(String name) {
+        return repository.findByCategoryName(name);
+    }
+
     public Product create(CreateProductRequest request) {
+
         Category category = categoryRepository.findById(request.categoryId())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
+                        HttpStatus.BAD_REQUEST,
                         "Category not found"
                 ));
 

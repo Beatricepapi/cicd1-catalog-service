@@ -19,4 +19,14 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findProductsWithMinimumPrice(
             @Param("minPrice") BigDecimal minPrice
     );
+
+    @Query("""
+            SELECT p
+            FROM Product p
+            JOIN p.category c
+            WHERE c.name = :name
+            """)
+    List<Product> findByCategoryName(
+            @Param("name") String name
+    );
 }
